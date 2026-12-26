@@ -8,6 +8,8 @@ from whats_on_fip.telegram.handlers import get_feelgood, get_fiftyfifty, get_liv
 
 load_dotenv()
 logging.basicConfig(format="%(asctime)s - %(name)s - %(levelname)s - %(message)s", level=logging.INFO)
+# httpx logs every request URL at INFO
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 BOT_TELEGRAM_TOKEN = os.getenv("BOT_TELEGRAM_TOKEN")
 BOT_WEBHOOK_PATH = os.getenv("BOT_WEBHOOK_PATH")
